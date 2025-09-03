@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "업무상 제재/사고 사례 API",
+    "description": "업무상 제재 및 사고 사례 관리를 위한 API 테스트 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 업무상 제재/사고 사례 검색",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/accident-cases/search?keyword=사고&category=안전사고&severity=중대",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "accident-cases", "search"],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "사고",
+              "description": "검색 키워드"
+            },
+            {
+              "key": "category",
+              "value": "안전사고",
+              "description": "카테고리 (안전사고, 정보보안, 재무 등)"
+            },
+            {
+              "key": "startDate",
+              "value": "2024-01-01",
+              "disabled": true,
+              "description": "시작 날짜"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31",
+              "disabled": true,
+              "description": "종료 날짜"
+            },
+            {
+              "key": "severity",
+              "value": "중대",
+              "description": "심각도 (중대, 경미 등)"
+            },
+            {
+              "key": "department",
+              "value": "생산부",
+              "disabled": true,
+              "description": "부서명"
+            }
+          ]
+        },
+        "description": "다양한 조건으로 사고 사례를 검색합니다."
+      }
+    },
+    {
+      "name": "2. 업무상 제재/사고 사례 즐겨찾기 조회",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123",
+            "description": "사용자 ID"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/accident-cases/favorites",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "accident-cases", "favorites"]
+        },
+        "description": "현재 사용자의 즐겨찾기 목록을 조회합니다."
+      }
+    },
+    {
+      "name": "3. 업무상 제재/사고 사례 즐겨찾기 등록",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123",
+            "description": "사용자 ID"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"caseId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/accident-cases/favorites",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "accident-cases", "favorites"]
+        },
+        "description": "특정 사례를 즐겨찾기에 추가합니다."
+      }
+    },
+    {
+      "name": "4. 업무상 제재/사고 사례 즐겨찾기 삭제",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123",
+            "description": "사용자 ID"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/accident-cases/favorites/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "accident-cases", "favorites", "1"]
+        },
+        "description": "특정 사례를 즐겨찾기에서 제거합니다."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

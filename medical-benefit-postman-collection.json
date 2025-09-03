@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "요양 급여 신청서 API",
+    "description": "요양 급여 신청서 관리를 위한 API 테스트 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 요양 급여 신청서 가이드",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/guide",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "guide"]
+        },
+        "description": "요양 급여 신청서 작성 가이드 정보를 조회합니다."
+      }
+    },
+    {
+      "name": "2. 사용자 신청서 목록 조회",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123",
+            "description": "사용자 ID"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/applications",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "applications"]
+        },
+        "description": "사용자가 작성한 모든 신청서를 조회합니다."
+      }
+    },
+    {
+      "name": "3. 최신 신청서 조회",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/applications/latest",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "applications", "latest"]
+        },
+        "description": "사용자의 최신 신청서를 조회합니다."
+      }
+    },
+    {
+      "name": "4. 신청서 임시저장",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"applicantName\": \"홍길동\",\n    \"injuryType\": \"E9\",\n    \"accidentDate\": \"2024-03-15\",\n    \"workplaceName\": \"(주)테스트회사\",\n    \"accidentLocation\": \"경기도 안산시 공장\",\n    \"accidentDescription\": \"작업 중 기계에 손가락이 끼임\",\n    \"foreignResidentNumber\": \"123456-7890123\",\n    \"address\": \"경기도 안산시 단원구\",\n    \"phoneNumber\": \"010-1234-5678\",\n    \"employmentPeriodStart\": \"2023-01-01\",\n    \"employmentPeriodEnd\": \"2024-12-31\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/applications/draft",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "applications", "draft"]
+        },
+        "description": "신청서를 임시저장합니다."
+      }
+    },
+    {
+      "name": "5. 신청서 제출",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"applicantName\": \"김철수\",\n    \"injuryType\": \"H2\",\n    \"accidentDate\": \"2024-03-20\",\n    \"workplaceName\": \"(주)안전기업\",\n    \"accidentLocation\": \"서울시 구로구 제조공장\",\n    \"accidentDescription\": \"높은 곳에서 작업 중 추락하여 다리 부상. 안전 장비를 착용하고 있었으나 발판이 무너짐.\",\n    \"foreignResidentNumber\": \"987654-3210987\",\n    \"address\": \"서울시 구로구 구로동 123-45\",\n    \"phoneNumber\": \"010-9876-5432\",\n    \"employmentPeriodStart\": \"2022-06-01\",\n    \"employmentPeriodEnd\": \"2025-05-31\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/applications/submit",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "applications", "submit"]
+        },
+        "description": "작성 완료한 신청서를 제출합니다."
+      }
+    },
+    {
+      "name": "6. 신청서 수정",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "user123"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"applicantName\": \"홍길동\",\n    \"injuryType\": \"E9\",\n    \"accidentDate\": \"2024-03-15\",\n    \"workplaceName\": \"(주)테스트회사 수정\",\n    \"accidentLocation\": \"경기도 안산시 공장 2동\",\n    \"accidentDescription\": \"작업 중 기계에 손가락이 끼임 - 상세 내용 추가\",\n    \"foreignResidentNumber\": \"123456-7890123\",\n    \"address\": \"경기도 안산시 단원구 고잔동\",\n    \"phoneNumber\": \"010-1234-5678\",\n    \"employmentPeriodStart\": \"2023-01-01\",\n    \"employmentPeriodEnd\": \"2024-12-31\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medical-benefit/applications/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medical-benefit", "applications", "1"]
+        },
+        "description": "임시저장된 신청서를 수정합니다."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ]
+}
